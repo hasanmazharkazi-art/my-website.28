@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sayyad Hasan — Ethical Hacker</title>
+  <meta name="description" content="Portfolio of Sayyad Hasan — Ethical Hacker & Cybersecurity Specialist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--bg:#070b1a;--bg2:#0a1340;--accent:#4db5ff;--text:#e6f1ff;--muted:#9fb3c8;--card:rgba(255,255,255,0.06);--glass:rgba(13,31,62,0.55);--border:rgba(255,255,255,0.12)}
+    *{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(7,11,26,.85), rgba(7,11,26,.35));backdrop-filter:saturate(150%) blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{font-weight:700;letter-spacing:.5px}.brand span{color:var(--accent)}
+    .nav a{margin-left:18px;color:var(--text);opacity:.9}.nav a:hover{color:var(--accent)}
+    #bgCanvas{position:fixed;inset:0;z-index:-2;display:block}
+    .overlay{position:fixed;inset:0;z-index:-1;background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(77,181,255,.25), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(0,160,255,.22), transparent 55%);}
+    .hero{min-height:86vh;display:grid;place-items:center;padding:60px 0}
+    .hero-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+    .title{font-size:48px;line-height:1.1;margin:0 0 12px}
+    .subtitle{font-size:18px;color:var(--muted);margin:0 0 26px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(180deg,var(--glass),rgba(255,255,255,0.04));color:var(--text);font-weight:600;letter-spacing:.2px;cursor:pointer}
+    .btn.primary{background:linear-gradient(180deg,#0b2a52,#09335f);border-color:rgba(77,181,255,.6);box-shadow:0 8px 30px rgba(77,181,255,.18)}
+    .btn:hover{transform:translateY(-1px)}
+    .card{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.03));border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 6px 30px rgba(0,0,0,.25)}
+    .profile{text-align:center;padding:28px;position:relative;overflow:hidden}
+    .profile img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:3px solid rgba(77,181,255,.6);box-shadow:0 10px 30px rgba(77,181,255,.25)}
+    .badge{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:999px;background:rgba(77,181,255,.1);border:1px solid rgba(77,181,255,.35);font-size:12px;color:#d7ecff}
+    section{padding:72px 0}
+    h2{font-size:28px;margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .skill{padding:16px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,0.04)}
+    .pill{display:inline-block;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,0.04);font-size:14px;margin:6px 6px 0 0}
+    .tools{display:flex;flex-wrap:wrap}
+    .services .card{height:100%}
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    .contact .info a{display:flex;align-items:center;gap:12px;margin:10px 0}
+    .contact form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text)}
+    footer{padding:36px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center}
+    @media (max-width:980px){.hero-inner{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.contact{grid-template-columns:1fr}.title{font-size:38px}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}.title{font-size:32px}}
+    /* Optional: if you add bg.jpg in same folder and want to show it lightly under the canvas */
+    body:before{
+      content:"";position:fixed;inset:0;z-index:-3;
+      background:url('bg.jpg') center/cover no-repeat;opacity:.15;filter:grayscale(30%) contrast(110%) saturate(120%);
+    }
+  </style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div class="overlay"></div>
+
+<header>
+  <div class="container nav">
+    <div class="brand">Sayyad <span>Hasan</span></div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <h1 class="title">Ethical Hacker & Cybersecurity Specialist</h1>
+        <p class="subtitle">
+          I help businesses find and fix security vulnerabilities before attackers do.
+          Expert in penetration testing, web app security, and incident response.
+        </p>
+        <div class="cta">
+          <a href="#contact" class="btn primary"><i class="fa-solid fa-shield-halved"></i> Hire Me</a>
+          <a href="#skills" class="btn"><i class="fa-solid fa-code"></i> See Skills</a>
+        </div>
+      </div>
+      <div class="card profile">
+        <img src="profile.jpg" alt="Profile photo of Sayyad Hasan">
+        <div class="badge"><i class="fa-solid fa-user-check"></i> OSINT | Web | Network</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>Hi, I'm <strong>Sayyad Hasan</strong> — an <strong>Ethical Hacker</strong> with a focus on offensive security.
+         I perform end-to-end security assessments, write actionable reports, and partner with teams to remediate risk.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Core Skills</h2>
+    <div class="grid">
+      <div class="skill"><i class="fa-solid fa-bug"></i> Web App Penetration Testing (OWASP Top 10, API, SSRF, IDOR, RCE)</div>
+      <div class="skill"><i class="fa-solid fa-network-wired"></i> Network Security (Nmap, VLAN, Firewall, IDS/IPS)</div>
+      <div class="skill"><i class="fa-solid fa-wifi"></i> Wireless Security (WPA/WPA2 cracking, Rogue AP)</div>
+      <div class="skill"><i class="fa-solid fa-magnifying-glass"></i> OSINT & Recon (Subdomain enum, Shodan, dorks)</div>
+      <div class="skill"><i class="fa-solid fa-file-shield"></i> Vulnerability Assessment (Nessus, OpenVAS)</div>
+      <div class="skill"><i class="fa-solid fa-handshake-angle"></i> Social Engineering Testing & Phishing Simulations</div>
+      <div class="skill"><i class="fa-solid fa-database"></i> Database Security (SQLi detection & exploitation)</div>
+      <div class="skill"><i class="fa-solid fa-robot"></i> Malware Analysis (static & dynamic) – basics</div>
+      <div class="skill"><i class="fa-solid fa-triangle-exclamation"></i> Incident Response & Reporting</div>
+    </div>
+
+    <h2 style="margin-top:28px">Tools & Tech</h2>
+    <div class="tools">
+      <span class="pill">Kali Linux</span><span class="pill">Burp Suite</span><span class="pill">Metasploit</span>
+      <span class="pill">Nmap</span><span class="pill">Wireshark</span><span class="pill">Nessus</span>
+      <span class="pill">Hydra</span><span class="pill">Gobuster</span><span class="pill">OWASP ZAP</span>
+      <span class="pill">Nikto</span><span class="pill">Hashcat</span><span class="pill">Aircrack-ng</span>
+      <span class="pill">Git</span><span class="pill">Python</span><span class="pill">Bash</span>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <h2>Services</h2>
+    <div class="grid">
+      <div class="card"><h3>Web & API Pentest</h3><p>Comprehensive manual & automated testing, business-logic abuse, and clear remediation guidance.</p></div>
+      <div class="card"><h3>Network Assessment</h3><p>Internal & external attack simulation, misconfig checks, and hardening recommendations.</p></div>
+      <div class="card"><h3>Security Consulting</h3><p>Threat modeling, secure SDLC advisory, and developer training aligned to OWASP & CIS.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div class="card info">
+        <p>Let's discuss your security needs:</p>
+        <a href="tel:+919137575858"><i class="fa-solid fa-phone"></i> +91 9137575858</a>
+        <a href="mailto:hasanehticalhacks@gmail.com"><i class="fa-solid fa-envelope"></i> hasanehticalhacks@gmail.com</a>
+        <p style="margin-top:12px;color:var(--muted)">Location & availability on request.</p>
+      </div>
+      <form class="card" action="mailto:hasanehticalhacks@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Sayyad Hasan — Ethical Hacker</footer>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Blue "code rain" hacker background
+const c = document.getElementById('bgCanvas'); const ctx = c.getContext('2d');
+function resize(){ c.width = innerWidth; c.height = innerHeight; } addEventListener('resize', resize); resize();
+const columns = Math.floor(innerWidth/18); const drops = Array(columns).fill(1);
+const chars = '01ABCDEF#$%&*+=-';
+function draw(){
+  ctx.fillStyle = 'rgba(7,11,26,0.25)'; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle = '#4db5ff'; ctx.font = '15px monospace';
+  for(let i=0;i<drops.length;i++){ const t = chars[Math.floor(Math.random()*chars.length)];
+    ctx.fillText(t, i*18, drops[i]*18); if(drops[i]*18>c.height && Math.random()>0.975){ drops[i]=0; } drops[i]++; }
+}
+setInterval(draw, 40);
+</script>
+</body>
+</html>
